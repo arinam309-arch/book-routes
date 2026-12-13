@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174A8B">
+  <meta name="description" content="Книжные маршруты — редакционные подборки книг от Читай-города. Найди свою следующую историю по настроению, интересам и свободному времени.">
+  <title>Книжные маршруты — найди свою следующую историю</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #174A8B;
+      --blue-dark: #103969;
+      --blue-soft: #E8F0F8;
+      --yellow: #F4B942;
+      --cream: #F7F5F0;
+      --paper: #FFFEFB;
+      --ink: #1F1F1F;
+      --muted: #6E747B;
+      --line: #E7E4DC;
+      --shadow: 0 18px 55px rgba(27, 49, 74, .10);
+      --radius: 24px;
+      --sans: 'Manrope', 'DM Sans', Arial, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid rgba(244,185,66,.85); outline-offset: 3px; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(255,254,251,.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(23,74,139,.08); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-weight: 800; letter-spacing: -.055em; font-size: 23px; white-space: nowrap; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px 9px 9px 3px; background: var(--yellow); display: grid; place-items: center; color: var(--blue); font-family: var(--serif); font-size: 21px; font-weight: 700; transform: rotate(-5deg); }
+    .brand small { display: block; font-size: 8px; letter-spacing: .15em; line-height: 1; margin-top: 1px; color: #74869B; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #4B5968; font-size: 13px; font-weight: 700; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { border: 0; border-radius: 999px; padding: 14px 22px; background: var(--blue); color: white; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: transform .2s, box-shadow .2s, background .2s; box-shadow: 0 8px 18px rgba(23,74,139,.15); }
+    .btn:hover { transform: translateY(-2px); background: var(--blue-dark); box-shadow: 0 12px 24px rgba(23,74,139,.22); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 8px 18px rgba(244,185,66,.22); }
+    .btn-yellow:hover { background: #F7C85F; box-shadow: 0 12px 24px rgba(244,185,66,.3); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1px solid rgba(23,74,139,.23); box-shadow: none; }
+    .btn-outline:hover { background: var(--blue-soft); box-shadow: none; }
+    .btn-small { padding: 11px 16px; font-size: 12px; }
+    .icon-btn { width: 43px; height: 43px; border: 1px solid var(--line); background: white; color: var(--blue); border-radius: 50%; display: inline-grid; place-items: center; position: relative; transition: .2s; }
+    .icon-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .count { position: absolute; top: -4px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 20px; background: var(--yellow); color: var(--ink); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+    .menu-toggle { display: none; }
+    .hero { overflow: hidden; position: relative; padding: 66px 0 75px; background: var(--paper); }
+    .hero:before { content: ''; position: absolute; width: 600px; height: 600px; right: -180px; top: -285px; border-radius: 50%; background: #EEF3F8; }
+    .hero:after { content: ''; position: absolute; width: 270px; height: 270px; left: -150px; bottom: -180px; border-radius: 50%; border: 1px solid rgba(23,74,139,.12); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .eyebrow { color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 9px; }
+    .eyebrow:before { content: ''; width: 23px; height: 2px; background: var(--yellow); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(48px, 5.4vw, 72px); letter-spacing: -.045em; line-height: 1.06; margin: 20px 0 22px; max-width: 640px; }
+    h1 em { color: var(--blue); font-style: normal; position: relative; white-space: nowrap; }
+    h1 em:after { content: ''; position: absolute; left: 3px; right: 0; height: 8px; background: var(--yellow); opacity: .8; bottom: 1px; z-index: -1; border-radius: 5px; }
+    .hero-copy { max-width: 505px; color: #65707B; font-size: 15px; line-height: 1.8; margin-bottom: 30px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 33px; color: #7A838C; font-size: 11px; }
+    .avatar-stack { display: flex; padding-left: 5px; }
+    .avatar-stack span { width: 27px; height: 27px; border-radius: 50%; border: 2px solid white; margin-left: -5px; background: #D7E4EF; display: grid; place-items: center; color: var(--blue); font-size: 10px; font-weight: 800; }
+    .hero-art { min-height: 465px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .art-halo { position: absolute; width: 390px; height: 390px; border-radius: 50%; background: #EAF0F5; }
+    .book-large { position: relative; width: 235px; height: 330px; background: linear-gradient(145deg,#174A8B,#0E3260); border-radius: 8px 15px 15px 8px; box-shadow: 20px 22px 35px rgba(19,45,75,.22); transform: rotate(-7deg); color: white; padding: 27px 24px; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; overflow: hidden; }
+    .book-large:before { content: ''; position: absolute; right: -50px; top: 75px; width: 200px; height: 200px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; box-shadow: 0 0 0 18px rgba(255,255,255,.04),0 0 0 40px rgba(255,255,255,.035); }
+    .book-large:after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: rgba(0,0,0,.14); }
+    .book-kicker { font-size: 8px; letter-spacing: .18em; font-weight: 800; opacity: .75; position: relative; z-index: 1; }
+    .book-large strong { position: relative; z-index: 1; font-family: var(--serif); font-size: 37px; line-height: 1.05; font-weight: 600; letter-spacing: -.04em; }
+    .book-large small { position: relative; z-index: 1; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; opacity: .8; }
+    .book-side { position: absolute; height: 270px; width: 180px; border-radius: 7px 12px 12px 7px; box-shadow: 12px 18px 26px rgba(24,43,65,.15); padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .book-side b { font-family: var(--serif); font-size: 24px; line-height: 1.08; }
+    .book-side small { font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .book-side.left { left: 6px; top: 112px; transform: rotate(-17deg); background: #E8B96E; color: #503B24; }
+    .book-side.right { right: 5px; bottom: 48px; transform: rotate(12deg); background: #E9E5DD; color: #314B60; }
+    .floating-card { position: absolute; z-index: 3; background: white; box-shadow: var(--shadow); border-radius: 15px; padding: 14px 16px; }
+    .float-top { right: -4px; top: 47px; display: flex; align-items: center; gap: 10px; }
+    .float-icon { width: 34px; height: 34px; border-radius: 11px; background: #FFF2D7; display: grid; place-items: center; color: #99680C; font-size: 17px; }
+    .floating-card strong { display: block; font-size: 11px; }
+    .floating-card small { color: var(--muted); font-size: 9px; }
+    .float-bottom { left: 5px; bottom: 23px; display: flex; align-items: center; gap: 10px; }
+    .float-bottom .round-check { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: white; display: grid; place-items: center; font-size: 15px; }
+    .section { padding: 88px 0; }
+    .section-white { background: var(--paper); }
+    .section-blue { background: var(--blue); color: white; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-head h2, .center-head h2 { font-family: var(--serif); font-size: clamp(34px,4vw,48px); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; margin: 13px 0 0; }
+    .section-head p { color: var(--muted); max-width: 370px; line-height: 1.75; font-size: 13px; margin: 0 0 4px; }
+    .center-head { text-align: center; max-width: 660px; margin: 0 auto 42px; }
+    .center-head .eyebrow { justify-content: center; }
+    .center-head p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 17px auto 0; max-width: 510px; }
+    .feature-strip { background: white; border-radius: 20px; box-shadow: 0 10px 35px rgba(33,50,67,.05); padding: 27px 32px; display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: -1px; position: relative; z-index: 2; }
+    .feature { display: flex; align-items: center; gap: 15px; }
+    .feature-icon { flex: 0 0 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); font-size: 20px; }
+    .feature:nth-child(2) .feature-icon { background: #FFF3D8; }
+    .feature:nth-child(3) .feature-icon { background: #F2ECE6; }
+    .feature strong { display: block; font-size: 12px; margin-bottom: 4px; }
+    .feature small { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .mood-section { padding-top: 100px; }
+    .mood-pills { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin: 28px 0 0; }
+    .pill { border: 1px solid #DCDDD9; color: #5D6670; background: transparent; border-radius: 999px; padding: 11px 18px; font-size: 11px; font-weight: 700; transition: .2s; }
+    .pill:hover { border-color: var(--blue); color: var(--blue); }
+    .pill.active { background: var(--blue); color: white; border-color: var(--blue); box-shadow: 0 7px 17px rgba(23,74,139,.15); }
+    .route-tools { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 22px; }
+    .route-tools small { color: var(--muted); font-size: 11px; }
+    .search-wrap { position: relative; width: min(325px,100%); }
+    .search-wrap input { width: 100%; padding: 13px 16px 13px 43px; border: 1px solid var(--line); background: white; border-radius: 999px; font-size: 12px; color: var(--ink); outline: none; transition: .2s; }
+    .search-wrap input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,74,139,.08); }
+    .search-wrap svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #8A939B; }
+    .route-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .route-card { background: white; border: 1px solid #EFEEE9; border-radius: 22px; padding: 25px; position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .route-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .route-top { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .route-index { color: #A1A7AB; font: 600 12px var(--serif); letter-spacing: .08em; }
+    .route-symbol { width: 48px; height: 48px; border-radius: 15px; background: #EAF1F8; color: var(--blue); display: grid; place-items: center; font-size: 23px; }
+    .route-card:nth-child(2) .route-symbol { background: #FFF2D8; color: #A46E14; }
+    .route-card:nth-child(3) .route-symbol { background: #F1ECE8; color: #785B45; }
+    .route-card:nth-child(4) .route-symbol { background: #E7F2E9; color: #47764F; }
+    .route-card h3 { font-family: var(--serif); font-weight: 600; font-size: 27px; letter-spacing: -.025em; margin: 19px 0 8px; }
+    .route-desc { color: #727B83; font-size: 12px; line-height: 1.7; max-width: 470px; min-height: 40px; margin-bottom: 17px; }
+    .route-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .meta-chip { background: #F4F5F4; color: #66717A; border-radius: 999px; padding: 7px 10px; font-size: 9px; font-weight: 700; }
+    .book-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin: 0 0 23px; }
+    .mini-book { min-height: 102px; border-radius: 9px; padding: 10px 9px; display: flex; flex-direction: column; justify-content: space-between; color: white; box-shadow: inset 4px 0 rgba(0,0,0,.1); }
+    .mini-book:nth-child(1) { background: linear-gradient(145deg,#315E86,#163E69); }
+    .mini-book:nth-child(2) { background: linear-gradient(145deg,#C99852,#8F5A2E); }
+    .mini-book:nth-child(3) { background: linear-gradient(145deg,#7C8C80,#394F4A); }
+    .mini-book small { font-size: 7px; letter-spacing: .1em; opacity: .8; text-transform: uppercase; }
+    .mini-book b { font: 600 12px/1.12 var(--serif); }
+    .mini-book em { font-size: 7px; opacity: .8; font-style: normal; }
+    .route-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 17px; border-top: 1px solid #F0EFEA; }
+    .route-bottom small { color: var(--muted); font-size: 10px; }
+    .card-actions { display: flex; align-items: center; gap: 8px; }
+    .save-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--blue); background: white; transition: .2s; }
+    .save-btn:hover, .save-btn.saved { background: #FFF2D8; border-color: #F1D38E; color: #A46E14; }
+    .save-btn.saved svg { fill: currentColor; }
+    .empty-state { grid-column: 1/-1; background: white; border: 1px dashed #D6D8D6; border-radius: 20px; padding: 45px 20px; text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; color: var(--ink); font: 600 23px var(--serif); margin-bottom: 8px; }
+    .quiz-section { background: #EAF0F5; position: relative; overflow: hidden; }
+    .quiz-section:before { content: '“'; position: absolute; right: 5%; top: -95px; color: rgba(23,74,139,.055); font: 400 390px var(--serif); }
+    .quiz-layout { position: relative; z-index: 1; display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; }
+    .quiz-intro h2 { font-family: var(--serif); font-size: clamp(37px,4vw,51px); line-height: 1.1; letter-spacing: -.04em; font-weight: 600; margin: 16px 0; }
+    .quiz-intro p { color: #647383; font-size: 13px; line-height: 1.8; max-width: 350px; }
+    .quiz-aside-note { border-left: 2px solid var(--yellow); padding-left: 14px; margin-top: 30px; color: #627181; font-size: 11px; line-height: 1.6; }
+    .quiz-box { background: white; border-radius: 25px; box-shadow: 0 20px 55px rgba(28,57,88,.10); padding: 31px; min-height: 380px; }
+    .quiz-progress { display: flex; align-items: center; justify-content: space-between; color: #929AA1; font-size: 10px; font-weight: 800; letter-spacing: .08em; margin-bottom: 13px; }
+    .progress-track { height: 4px; border-radius: 9px; background: #EEF0F0; overflow: hidden; margin-bottom: 27px; }
+    .progress-fill { width: 33.333%; height: 100%; background: var(--yellow); border-radius: inherit; transition: width .25s; }
+    .quiz-question { font: 600 25px/1.2 var(--serif); letter-spacing: -.02em; margin-bottom: 8px; }
+    .quiz-help { color: #89929A; font-size: 11px; margin-bottom: 20px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; }
+    .choice { background: #FBFAF7; border: 1px solid #ECEAE4; border-radius: 13px; text-align: left; padding: 14px 15px; color: #4B5864; font-size: 11px; font-weight: 700; min-height: 56px; transition: .2s; display: flex; align-items: center; gap: 10px; }
+    .choice span { font-size: 17px; }
+    .choice:hover { border-color: #A9BBD0; background: #F5F8FB; }
+    .choice.selected { border-color: var(--blue); background: #EDF3F9; color: var(--blue); box-shadow: 0 0 0 2px rgba(23,74,139,.06); }
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; gap: 12px; }
+    .quiz-footer .back { border: 0; background: transparent; color: #7B858E; font-size: 11px; font-weight: 800; padding: 10px 0; }
+    .quiz-footer .back:disabled { visibility: hidden; }
+    .quiz-result { background: #F8F6F0; border-radius: 18px; padding: 18px; }
+    .quiz-result h4 { font: 600 24px var(--serif); margin: 8px 0; }
+    .quiz-result p { font-size: 11px; line-height: 1.7; color: #6D7780; }
+    .result-book-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 17px; }
+    .result-book-row span { background: white; border-radius: 8px; padding: 7px 9px; color: #5E6870; font-size: 9px; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
+    .step { padding: 24px 23px 22px; border: 1px solid var(--line); border-radius: 19px; background: white; }
+    .step-number { display: flex; justify-content: space-between; color: #9BA2A7; font: 600 12px var(--serif); }
+    .step-icon { width: 49px; height: 49px; display: grid; place-items: center; margin: 23px 0 18px; border-radius: 16px; background: var(--blue-soft); color: var(--blue); font-size: 21px; }
+    .step:nth-child(2) .step-icon { background: #FFF2D8; }
+    .step:nth-child(3) .step-icon { background: #E9F0E8; }
+    .step h3 { font-size: 15px; margin: 0 0 9px; }
+    .step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .final-cta { padding: 72px 0; background: var(--blue); color: white; position: relative; overflow: hidden; }
+    .final-cta:before { content: ''; position: absolute; width: 330px; height: 330px; right: -70px; top: -170px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025); }
+    .cta-content { display: flex; align-items: center; justify-content: space-between; gap: 35px; position: relative; z-index: 1; }
+    .cta-content h2 { font: 600 clamp(34px,4vw,48px)/1.1 var(--serif); letter-spacing: -.035em; max-width: 560px; margin: 13px 0 0; }
+    .cta-content p { color: rgba(255,255,255,.68); font-size: 12px; margin: 12px 0 0; }
+    .footer { background: #103969; color: white; padding: 30px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand { color: white; font-size: 19px; }
+    .footer .brand small { color: rgba(255,255,255,.55); }
+    .footer-note { color: rgba(255,255,255,.55); font-size: 10px; line-height: 1.6; text-align: right; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(12,28,47,.52); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(650px,100%); max-height: min(86vh,800px); overflow: auto; border-radius: 24px; background: var(--paper); box-shadow: 0 30px 90px rgba(0,0,0,.25); padding: 30px; position: relative; animation: modalIn .22s ease-out; }
+    @keyframes modalIn { from { opacity:0; transform: translateY(10px) scale(.99); } to { opacity:1; transform:none; } }
+    .modal-close { position: absolute; top: 17px; right: 17px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: white; color: var(--blue); font-size: 20px; }
+    .modal h2 { font: 600 34px var(--serif); letter-spacing: -.035em; margin: 12px 45px 8px 0; }
+    .modal-intro { color: var(--muted); font-size: 12px; line-height: 1.75; margin-bottom: 22px; }
+    .modal-book { display: grid; grid-template-columns: 43px 1fr; gap: 13px; align-items: start; padding: 15px 0; border-top: 1px solid var(--line); }
+    .modal-book-num { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font: 600 15px var(--serif); }
+    .modal-book strong { display: block; font: 600 17px var(--serif); margin: 1px 0 3px; }
+    .modal-book small { color: var(--muted); font-size: 10px; }
+    .modal-book p { color: #6D7780; font-size: 11px; line-height: 1.6; margin: 7px 0 0; }
+    .saved-list { display: grid; gap: 10px; }
+    .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .saved-item strong { display: block; font: 600 17px var(--serif); }
+    .saved-item small { color: var(--muted); font-size: 10px; }
+    .toast { position: fixed; z-index: 80; left: 50%; bottom: 24px; transform: translate(-50%,20px); opacity: 0; pointer-events: none; background: #173F6D; color: white; border-radius: 999px; padding: 12px 18px; font-size: 11px; font-weight: 700; box-shadow: var(--shadow); transition: .25s; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .disclaimer { color: #8A9298; font-size: 9px; line-height: 1.6; margin-top: 20px; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 18px; }
+      .hero-grid { gap: 25px; }
+      .hero-art { transform: scale(.9); }
+      .quiz-layout { gap: 35px; }
+      .section { padding: 72px 0; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, 560px); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; position: absolute; left: 16px; right: 16px; top: 68px; background: white; padding: 18px; border-radius: 16px; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px; }
+      .nav-actions .btn { display: none; }
+      .menu-toggle { display: inline-grid; }
+      .hero { padding: 48px 0 42px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 10px; }
+      h1 { font-size: clamp(44px,12vw,61px); }
+      .hero-copy { font-size: 13px; }
+      .hero-art { min-height: 350px; transform: scale(.78); transform-origin: top center; margin-bottom: -65px; }
+      .art-halo { width: 350px; height: 350px; }
+      .book-large { width: 200px; height: 285px; }
+      .book-large strong { font-size: 31px; }
+      .book-side.left { left: -25px; }
+      .book-side.right { right: -25px; }
+      .float-top { right: -15px; }
+      .float-bottom { left: -14px; }
+      .feature-strip { grid-template-columns: 1fr; padding: 23px; gap: 18px; border-radius: 17px; }
+      .feature { gap: 12px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .route-tools { flex-direction: column-reverse; align-items: stretch; }
+      .search-wrap { width: 100%; }
+      .route-grid { grid-template-columns: 1fr; }
+      .route-card { padding: 21px; }
+      .route-card h3 { font-size: 25px; }
+      .mood-pills { justify-content: flex-start; }
+      .pill { padding: 10px 13px; }
+      .quiz-layout { grid-template-columns: 1fr; gap: 25px; }
+      .quiz-intro h2 { max-width: 430px; }
+      .quiz-intro p { max-width: 500px; }
+      .quiz-aside-note { display: none; }
+      .quiz-box { padding: 23px 19px; min-height: 370px; }
+      .choice-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 12px; }
+      .step { padding: 20px; }
+      .step-icon { margin: 15px 0 12px; }
+      .cta-content { display: block; }
+      .cta-content .btn { margin-top: 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-note { text-align: left; }
+      .modal { padding: 25px 20px; }
+      .modal h2 { font-size: 29px; }
+    }
+    @media (max-width: 390px) {
+      .book-list { gap: 6px; }
+      .mini-book { min-height: 91px; padding: 8px 7px; }
+      .mini-book b { font-size: 10px; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .route-bottom { align-items: flex-start; flex-direction: column; }
+      .card-actions { width: 100%; }
+      .card-actions .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Читай-город — на главную"><span class="brand-mark">ч</span><span>читай-город<small>КНИЖНЫЕ МАРШРУТЫ</small></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#how">Как это работает</a>
+        <a href="#routes">Маршруты</a>
+        <a href="#quiz">Подборка для тебя</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSaved" aria-label="Открыть избранное" title="Избранное">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          <span class="count" id="savedCount">0</span>
+        </button>
+        <a class="btn btn-small" href="#quiz">Подобрать маршрут <span>↗</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">ТВОЯ ЛИЧНАЯ КНИЖНАЯ НАВИГАЦИЯ</span>
+          <h1>Найди свою<br>следующую <em>историю</em></h1>
+          <p class="hero-copy">Когда хочется читать, но непонятно, с чего начать. Выбери настроение — и отправляйся по книжному маршруту, который приведёт к новым авторам, идеям и впечатлениям.</p>
+          <div class="hero-actions">
+            <a class="btn btn-yellow" href="#quiz">Подобрать маршрут <span>↗</span></a>
+            <a class="btn btn-outline" href="#routes">Смотреть маршруты <span>↓</span></a>
+          </div>
+          <div class="hero-note"><div class="avatar-stack"><span>А</span><span>М</span><span>К</span></div><span>Не список случайных книг, а путь, который начинается с тебя.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация книжной подборки">
+          <div class="art-halo"></div>
+          <div class="book-side left"><small>маленькие шаги</small><b>Большие<br>открытия</b><small>маршрут № 04</small></div>
+          <div class="book-side right"><small>время для себя</small><b>Тихий<br>вечер</b><small>маршрут № 03</small></div>
+          <div class="book-large"><span class="book-kicker">ЧИТАЙ-ГОРОД · ПРЕДСТАВЛЯЕТ</span><strong>Книжные<br>маршруты</strong><small>Выбери настроение.<br>Найди свою историю.</small></div>
+          <div class="floating-card float-top"><span class="float-icon">✦</span><span><strong>Твой книжный компас</strong><small>Подборка по настроению</small></span></div>
+          <div class="floating-card float-bottom"><span class="round-check">✓</span><span><strong>3 книги в одном маршруте</strong><small>От первого шага до финала</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="feature-strip" aria-label="Преимущества сервиса">
+        <div class="feature"><span class="feature-icon">⌕</span><span><strong>Не знаешь, что читать?</strong><small>Начни не с жанра, а с того, что чувствуешь.</small></span></div>
+        <div class="feature"><span class="feature-icon">✧</span><span><strong>Подборка под тебя</strong><small>Маршрут учитывает настроение и интересы.</small></span></div>
+        <div class="feature"><span class="feature-icon">↗</span><span><strong>От первой страницы до финала</strong><small>Три книги складываются в маленькое путешествие.</small></span></div>
+      </div>
+    </div>
+
+    <section class="section mood-section" id="routes">
+      <div class="container">
+        <div class="center-head">
+          <span class="eyebrow">НАЧНИ С СЕБЯ</span>
+          <h2>Что тебе сейчас<br>ближе по настроению?</h2>
+          <p>Не нужно точно знать, какую книгу ты ищешь. Просто выбери ощущение — мы покажем маршруты, которые могут тебе подойти.</p>
+          <div class="mood-pills" id="moodFilters" aria-label="Фильтр по настроению">
+            <button class="pill active" data-mood="all">Любое настроение</button>
+            <button class="pill" data-mood="inspiration">Хочу вдохновения</button>
+            <button class="pill" data-mood="think">Пора подумать</button>
+            <button class="pill" data-mood="cozy">Для уютного вечера</button>
+            <button class="pill" data-mood="adventure">Хочу приключений</button>
+          </div>
+        </div>
+        <div class="route-tools">
+          <small id="routeCount">4 маршрута · выбери свой</small>
+          <label class="search-wrap" aria-label="Поиск по книгам и авторам">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="bookSearch" type="search" placeholder="Найти книгу или автора…" autocomplete="off">
+          </label>
+        </div>
+        <div class="route-grid" id="routeGrid" aria-live="polite"></div>
+        <p class="disclaimer">Маршруты — редакционные рекомендации для знакомства с разными темами и жанрами. Это концепция сервиса, а не каталог наличия книг в магазинах.</p>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container quiz-layout">
+        <div class="quiz-intro">
+          <span class="eyebrow">НЕ ЗНАЕШЬ, С ЧЕГО НАЧАТЬ?</span>
+          <h2>Соберём маршрут<br>именно для тебя</h2>
+          <p>Ответь на три коротких вопроса. Никаких сложных тестов — только твои желания, немного книжной интуиции и готовый маршрут.</p>
+          <div class="quiz-aside-note">Твой ответ никуда не отправляется. Подборка формируется прямо на этой странице.</div>
+        </div>
+        <div class="quiz-box" id="quizBox">
+          <div class="quiz-progress"><span id="quizStepLabel">ШАГ 01 / 03</span><span id="quizPercent">33%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div id="quizContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="how">
+      <div class="container">
+        <div class="center-head">
+          <span class="eyebrow">ВСЁ ПРОСТО</span>
+          <h2>Три шага — и ты<br>уже в новой истории</h2>
+          <p>Книжный маршрут помогает превратить поиск следующей книги в понятное и приятное путешествие.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number"><span>ШАГ 01</span><span>✦</span></div><div class="step-icon">☼</div><h3>Выбери настроение</h3><p>Вдохновение, спокойствие, размышления или жажда приключений — начни с того, что тебе близко.</p></article>
+          <article class="step"><div class="step-number"><span>ШАГ 02</span><span>✦</span></div><div class="step-icon">⌁</div><h3>Получи маршрут</h3><p>Мы объединили три книги в одну последовательность, чтобы чтение стало маленьким открытием.</p></article>
+          <article class="step"><div class="step-number"><span>ШАГ 03</span><span>✦</span></div><div class="step-icon">♡</div><h3>Открывай новое</h3><p>Сохрани понравившийся маршрут и возвращайся к нему, когда захочется продолжить своё путешествие.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container cta-content">
+        <div><span class="eyebrow" style="color:#F4B942">ТВОЯ СЛЕДУЮЩАЯ ГЛАВА НАЧИНАЕТСЯ ЗДЕСЬ</span><h2>Иногда достаточно<br>одной хорошей книги.</h2><p>А иногда — целого маршрута. Найди свой.</p></div>
+        <a href="#quiz" class="btn btn-yellow">Найти свой маршрут <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">ч</span><span>читай-город<small>КНИЖНЫЕ МАРШРУТЫ</small></span></a>
+      <div class="footer-note">Концепция учебного маркетингового проекта.<br>Не является официальным сайтом или каталогом сети «Читай-город».</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="routeModal" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close="routeModal" aria-label="Закрыть">×</button>
+      <span class="eyebrow">ТВОЙ КНИЖНЫЙ МАРШРУТ</span>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-intro" id="modalIntro"></p>
+      <div id="modalBooks"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn btn-yellow" id="modalSave">♡ Сохранить маршрут</button><button class="btn btn-outline" data-close="routeModal">Вернуться к маршрутам</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="savedModal" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
+      <button class="modal-close" data-close="savedModal" aria-label="Закрыть">×</button>
+      <span class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span>
+      <h2 id="savedTitle">Избранные маршруты</h2>
+      <p class="modal-intro">Всё, к чему захочется вернуться. Сохранённое остаётся в этом браузере.</p>
+      <div class="saved-list" id="savedList"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const routes = [
+      {
+        id:'reset', number:'01', title:'Перезагрузка', icon:'✦', mood:'inspiration', moodLabel:'Вдохновение', genres:['Саморазвитие','Современная проза'], time:'12–16 часов', timeRange:'long', duration:'3 книги · вдумчивый темп',
+        description:'Маршрут для тех, кому хочется свежего взгляда на привычные вещи и небольшого импульса к переменам.',
+        intro:'Начни с маленьких перемен, затем посмотри на мир глазами другого человека и закончи историей, которая возвращает ощущение простоты и смысла.',
+        books:[
+          {title:'Атомные привычки',author:'Джеймс Клир',note:'О небольших действиях, которые постепенно меняют повседневность.'},
+          {title:'Цветы для Элджернона',author:'Дэниел Киз',note:'История о человеческом достоинстве, эмпатии и цене перемен.'},
+          {title:'Маленький принц',author:'Антуан де Сент-Экзюпери',note:'Тихое напоминание о том, что действительно важно.'}
+        ]
+      },
+      {
+        id:'reality', number:'02', title:'На грани реальности', icon:'◉', mood:'think', moodLabel:'Размышления', genres:['Фантастика','Философская проза'], time:'14–18 часов', timeRange:'long', duration:'3 книги · погружение',
+        description:'Для любителей неожиданных миров, больших вопросов и сюжетов, которые продолжают звучать после последней страницы.',
+        intro:'Этот маршрут постепенно смещает границы привычного: от размышлений об устройстве общества — к магическому взгляду на реальность и фантастической игре с ней.',
+        books:[
+          {title:'1984',author:'Джордж Оруэлл',note:'Роман-антиутопия о свободе, языке и контроле.'},
+          {title:'Мастер и Маргарита',author:'Михаил Булгаков',note:'Москва, мистика и вопросы, на которые не бывает простых ответов.'},
+          {title:'Понедельник начинается в субботу',author:'Аркадий и Борис Стругацкие',note:'Ироничное путешествие в мир науки, фантазии и чуда.'}
+        ]
+      },
+      {
+        id:'quiet', number:'03', title:'Тихий вечер', icon:'☾', mood:'cozy', moodLabel:'Уют', genres:['Классика','Художественная проза'], time:'6–9 часов', timeRange:'short', duration:'3 книги · неспешное чтение',
+        description:'Мягкий маршрут для вечера, когда хочется замедлиться, укутаться в плед и ненадолго сменить ритм.',
+        intro:'Три истории с разным настроением, но общим ощущением тепла: немного мечты, немного ностальгии и место для собственных мыслей.',
+        books:[
+          {title:'Маленький принц',author:'Антуан де Сент-Экзюпери',note:'Небольшая книга, к которой можно возвращаться в разном возрасте.'},
+          {title:'Вино из одуванчиков',author:'Рэй Брэдбери',note:'Лето, воспоминания и внимательность к маленьким моментам.'},
+          {title:'Джейн Эйр',author:'Шарлотта Бронте',note:'История взросления, внутренней силы и самостоятельного выбора.'}
+        ]
+      },
+      {
+        id:'discovery', number:'04', title:'Большие открытия', icon:'➶', mood:'adventure', moodLabel:'Приключения', genres:['Приключения','Фантастика'], time:'10–15 часов', timeRange:'medium', duration:'3 книги · динамичный темп',
+        description:'Когда хочется выбраться за пределы привычного, отправиться в неизвестность и прожить несколько чужих жизней.',
+        intro:'Отважный старт, невероятное путешествие и мир, в котором возможно почти всё. Маршрут для любопытных и тех, кто любит переворачивать страницы быстрее.',
+        books:[
+          {title:'Дети капитана Гранта',author:'Жюль Верн',note:'Классическое приключение, полное загадок и открытий.'},
+          {title:'Хоббит, или Туда и обратно',author:'Джон Р. Р. Толкин',note:'Путешествие, которое начинается с неожиданного приглашения.'},
+          {title:'Марсианин',author:'Энди Вейер',note:'Научная фантастика о находчивости, юморе и силе воли.'}
+        ]
+      }
+    ];
+
+    const state = { mood:'all', query:'', currentRoute:null, saved:loadSaved(), quizStep:1, quiz:{mood:'inspiration',time:'medium',genre:'any'}, result:null };
+    function loadSaved(){ try { return JSON.parse(localStorage.getItem('bookRoutesSaved') || '[]'); } catch(e) { return []; } }
+    function saveSaved(){ try { localStorage.setItem('bookRoutesSaved', JSON.stringify(state.saved)); } catch(e) {} }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function renderRoutes(){
+      const grid=document.getElementById('routeGrid');
+      const filtered=routes.filter(r => (state.mood==='all' || r.mood===state.mood) && (!state.query || [r.title,r.description,...r.books.flatMap(b=>[b.title,b.author])].join(' ').toLowerCase().includes(state.query.toLowerCase())));
+      document.getElementById('routeCount').textContent = filtered.length ? `${filtered.length} ${filtered.length===1?'маршрут':'маршрута'} · выбери свой` : 'Ничего не найдено';
+      if(!filtered.length){ grid.innerHTML='<div class="empty-state"><strong>Пока без совпадений</strong>Попробуй изменить запрос или выбрать другое настроение.</div>'; return; }
+      grid.innerHTML=filtered.map(r=>`<article class="route-card">
+        <div class="route-top"><span class="route-index">МАРШРУТ / ${r.number}</span><span class="route-symbol">${r.icon}</span></div>
+        <h3>${escapeHtml(r.title)}</h3><p class="route-desc">${escapeHtml(r.description)}</p>
+        <div class="route-meta"><span class="meta-chip">${escapeHtml(r.moodLabel)}</span><span class="meta-chip">${escapeHtml(r.time)}</span><span class="meta-chip">${escapeHtml(r.genres[0])}</span></div>
+        <div class="book-list">${r.books.map(b=>`<div class="mini-book"><small>книга</small><b>${escapeHtml(b.title)}</b><em>${escapeHtml(b.author)}</em></div>`).join('')}</div>
+        <div class="route-bottom"><small>${escapeHtml(r.duration)}</small><div class="card-actions"><button class="save-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Убрать из избранного':'Сохранить в избранное'}" title="Избранное"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><button class="btn btn-small" data-open="${r.id}">Открыть маршрут ↗</button></div></div>
+      </article>`).join('');
+    }
+    function updateSavedCount(){ document.getElementById('savedCount').textContent=state.saved.length; }
+    function toggleSaved(id){
+      const has=state.saved.includes(id);
+      state.saved=has?state.saved.filter(x=>x!==id):[...state.saved,id]; saveSaved(); updateSavedCount(); renderRoutes();
+      showToast(has?'Маршрут убран из избранного':'Маршрут сохранён в избранном');
+      if(document.getElementById('savedModal').classList.contains('open')) renderSaved();
+      if(state.currentRoute===id) updateModalSave();
+    }
+    function openRoute(id){
+      const r=routes.find(x=>x.id===id); if(!r)return; state.currentRoute=id;
+      document.getElementById('modalTitle').textContent=r.title;
+      document.getElementById('modalIntro').textContent=r.intro;
+      document.getElementById('modalBooks').innerHTML=r.books.map((b,i)=>`<div class="modal-book"><span class="modal-book-num">0${i+1}</span><div><strong>${escapeHtml(b.title)}</strong><small>${escapeHtml(b.author)}</small><p>${escapeHtml(b.note)}</p></div></div>`).join('');
+      updateModalSave(); openModal('routeModal');
+    }
+    function updateModalSave(){ const b=document.getElementById('modalSave'); const saved=state.saved.includes(state.currentRoute); b.textContent=saved?'✓ В избранном':'♡ Сохранить маршрут'; }
+    function openModal(id){ const m=document.getElementById(id); m.classList.add('open'); document.body.style.overflow='hidden'; const focus=m.querySelector('button'); if(focus)focus.focus(); }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); if(!document.querySelector('.modal-backdrop.open')) document.body.style.overflow=''; }
+    function renderSaved(){
+      const el=document.getElementById('savedList'); const list=routes.filter(r=>state.saved.includes(r.id));
+      if(!list.length){ el.innerHTML='<div class="empty-state"><strong>Здесь пока пусто</strong>Сохрани понравившийся маршрут — он появится в этой коллекции.</div>'; return; }
+      el.innerHTML=list.map(r=>`<div class="saved-item"><span><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(r.duration)}</small></span><span style="display:flex;gap:7px"><button class="btn btn-small" data-open="${r.id}">Открыть</button><button class="save-btn saved" data-save="${r.id}" aria-label="Убрать из избранного">×</button></span></div>`).join('');
+    }
+    function showToast(message){ const t=document.getElementById('toast'); t.textContent=message; t.classList.add('show'); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.classList.remove('show'),2100); }
+
+    const quizSteps=[
+      {label:'Какое настроение тебе ближе?',help:'Выбери то, что больше откликается сегодня.',key:'mood',choices:[['inspiration','✦','Хочу вдохновения'],['think','◉','Хочу поразмышлять'],['cozy','☾','Хочу уюта'],['adventure','➶','Хочу приключений']]},
+      {label:'Сколько времени готов(а) уделить чтению?',help:'Маршрут можно проходить в собственном темпе.',key:'time',choices:[['short','◷','Понемногу, короткими вечерами'],['medium','⌁','Несколько свободных вечеров'],['long','⌛','Готов(а) погрузиться надолго']]},
+      {label:'Какой жанр хочется открыть?',help:'Можно выбрать широкий интерес — маршрут всё равно будет разнообразным.',key:'genre',choices:[['any','✧','Доверься подборке'],['fiction','▤','Художественная проза'],['fantasy','✴','Фантастика'],['nonfiction','＋','Нон-фикшн']]}
+    ];
+    function renderQuiz(){
+      const content=document.getElementById('quizContent'); const step=state.quizStep; const data=quizSteps[step-1];
+      document.getElementById('quizStepLabel').textContent=step===4?'ТВОЯ ПОДБОРКА':`ШАГ 0${step} / 03`;
+      document.getElementById('quizPercent').textContent=step===4?'ГОТОВО':`${Math.round(step/3*100)}%`;
+      document.getElementById('progressFill').style.width=(step===4?'100':(step/3*100))+'%';
+      if(step===4){
+        const r=state.result||recommendRoute();
+        content.innerHTML=`<div class="quiz-result"><span class="eyebrow">МЫ НАШЛИ ТВОЙ МАРШРУТ</span><h4>${escapeHtml(r.title)}</h4><p>${escapeHtml(r.description)}</p><div class="result-book-row">${r.books.map(b=>`<span>${escapeHtml(b.title)}</span>`).join('')}</div><button class="btn btn-yellow" data-open="${r.id}">Посмотреть маршрут ↗</button> <button class="btn btn-outline btn-small" id="restartQuiz">Пройти заново</button></div>`;
+        return;
+      }
+      document.querySelector('.quiz-footer')?.remove();
+      content.innerHTML=`<div class="quiz-question">${data.label}</div><div class="quiz-help">${data.help}</div><div class="choice-grid">${data.choices.map(([value,icon,label])=>`<button class="choice ${state.quiz[data.key]===value?'selected':''}" data-choice="${value}" data-key="${data.key}"><span>${icon}</span>${label}</button>`).join('')}</div>`;
+      const footer=document.createElement('div'); footer.className='quiz-footer'; footer.innerHTML=`<button class="back" id="quizBack" ${step===1?'disabled':''}>← Назад</button><button class="btn btn-small" id="quizNext">${step===3?'Подобрать маршрут':'Далее'} <span>→</span></button>`; content.appendChild(footer);
+    }
+    function recommendRoute(){
+      const {mood,time,genre}=state.quiz;
+      let best=routes[0], bestScore=-999;
+      routes.forEach(r=>{
+        let score=(r.mood===mood?6:0)+(r.timeRange===time?2:(time==='medium'&&r.timeRange==='short'?1:0));
+        if(genre==='fiction' && r.genres.some(g=>/проза|классика/i.test(g)))score+=3;
+        if(genre==='fantasy' && r.genres.some(g=>/фантастика|приключения/i.test(g)))score+=4;
+        if(genre==='nonfiction' && r.genres.some(g=>/саморазвитие/i.test(g)))score+=5;
+        if(genre==='any')score+=1;
+        if(score>bestScore){bestScore=score;best=r;}
+      }); return best;
+    }
+    function syncQuizFooter(){
+      if(state.quizStep<4 && !document.querySelector('.quiz-footer'))renderQuiz();
+    }
+
+    document.getElementById('moodFilters').addEventListener('click',e=>{
+      const b=e.target.closest('[data-mood]'); if(!b)return; state.mood=b.dataset.mood;
+      document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active',x===b)); renderRoutes();
+    });
+    document.getElementById('bookSearch').addEventListener('input',e=>{state.query=e.target.value.trim();renderRoutes();});
+    document.addEventListener('click',e=>{
+      const save=e.target.closest('[data-save]'); if(save){toggleSaved(save.dataset.save);return;}
+      const open=e.target.closest('[data-open]'); if(open){openRoute(open.dataset.open);return;}
+      const close=e.target.closest('[data-close]'); if(close){closeModal(close.dataset.close);return;}
+      const choice=e.target.closest('[data-choice]'); if(choice){state.quiz[choice.dataset.key]=choice.dataset.choice;renderQuiz();return;}
+    });
+    document.getElementById('openSaved').addEventListener('click',()=>{renderSaved();openModal('savedModal');});
+    document.getElementById('modalSave').addEventListener('click',()=>{if(state.currentRoute)toggleSaved(state.currentRoute);});
+    document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-backdrop.open').forEach(m=>closeModal(m.id));}});
+    document.getElementById('quizContent').addEventListener('click',e=>{
+      if(e.target.closest('#quizNext')){ if(state.quizStep<3){state.quizStep++;renderQuiz();}else{state.result=recommendRoute();state.quizStep=4;renderQuiz();} }
+      if(e.target.closest('#quizBack')){state.quizStep=Math.max(1,state.quizStep-1);renderQuiz();}
+      if(e.target.closest('#restartQuiz')){state.quizStep=1;state.result=null;renderQuiz();}
+    });
+    const menuToggle=document.getElementById('menuToggle');
+    menuToggle.addEventListener('click',()=>{const nav=document.getElementById('navLinks');const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
+
+    renderRoutes(); updateSavedCount(); renderQuiz();
+  </script>
+</body>
+</html>
